@@ -15,4 +15,4 @@ npm can trust a workflow only for a package that exists. So an owner of the npm 
 tools/npm-first-time.sh <package>
 ```
 
-It reserves the name and sets up the trust. Release the first version within two days, because npm forgets a trust that nothing has used by then.
+It reserves the name with an empty version 0.0.0, which nobody may approve, and sets up the trust. Release the first version within two days, because npm forgets a trust that nothing has used by then.

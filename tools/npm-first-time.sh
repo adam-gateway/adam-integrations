@@ -16,4 +16,4 @@ for one in ${@:-opencode pi kilo setup tasks}; do
   npm trust github "$package" --file release-npm.yml --repo adam-gateway/adam-integrations --allow-stage-publish --yes
   sleep 2
 done
-echo 'Done. On npmjs.com, reject the staged versions 0.0.0: they are empty.'
+echo 'Done. On npmjs.com, never approve the staged versions 0.0.0: they are empty. Reject them once the first real version is public.'
