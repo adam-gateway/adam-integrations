@@ -1,0 +1,14 @@
+name: Node, pnpm and the workspace's packages
+description: The Node of .node-version, the pnpm of package.json, and the packages of the lockfile. Nothing is kept on GitHub.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: .node-version
+        package-manager-cache: false
+    - shell: bash
+      run: |
+        set -euo pipefail
+        npm install --global --no-audit --no-fund "pnpm@$(node -p "require('./package.json').packageManager.replace(/^pnpm@/, '')")"
+        pnpm install --frozen-lockfile

@@ -1,0 +1,53 @@
+{
+  "name": "@adam-gateway/setup",
+  "version": "0.4.0",
+  "description": "One command that sets up Claude Code, Codex, OpenCode and Zed on Another's models: sign in with your browser, keep your own settings, and undo it when you want.",
+  "keywords": [
+    "claude-code",
+    "codex",
+    "opencode",
+    "zed",
+    "another",
+    "setup"
+  ],
+  "license": "MIT",
+  "author": "Vymalo",
+  "homepage": "https://another.camer.digital",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adam-gateway/adam-integrations.git",
+    "directory": "packages/setup"
+  },
+  "bugs": "https://github.com/adam-gateway/adam-integrations/issues",
+  "type": "module",
+  "bin": {
+    "setup-another": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "setup.sh",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "pnpm run build && vitest run test",
+    "test:real": "node test/real.ts",
+    "build": "vite build && ENTRY=token vite build",
+    "prepack": "pnpm run build"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "jsonc-parser": "catalog:",
+    "smol-toml": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "@adam-gateway/tasks",
+  "version": "0.1.0",
+  "description": "Start a scheduled task of Another from your own program, with a call signed by your own key pair.",
+  "keywords": [
+    "another",
+    "scheduled-tasks",
+    "trigger",
+    "signed-requests",
+    "cose"
+  ],
+  "license": "MIT",
+  "author": "Vymalo",
+  "homepage": "https://another.camer.digital",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adam-gateway/adam-integrations.git",
+    "directory": "packages/tasks"
+  },
+  "bugs": "https://github.com/adam-gateway/adam-integrations/issues",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run test",
+    "test:real": "node test/real.ts",
+    "build": "tsc -p tsconfig.build.json && node -e \"fs.copyFileSync('src/stream.wasm', 'dist/stream.wasm')\"",
+    "prepack": "pnpm run build"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

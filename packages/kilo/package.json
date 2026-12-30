@@ -1,0 +1,46 @@
+{
+  "name": "@adam-gateway/kilo",
+  "version": "0.1.1",
+  "description": "Another's models in Kilo Code: sign in with your browser or an API key, and the plugin fetches the model list and calls the Responses API.",
+  "keywords": [
+    "kilo",
+    "kilocode",
+    "kilo-plugin",
+    "another",
+    "responses-api"
+  ],
+  "license": "MIT",
+  "author": "Vymalo",
+  "homepage": "https://another.camer.digital",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adam-gateway/adam-integrations.git",
+    "directory": "packages/kilo"
+  },
+  "bugs": "https://github.com/adam-gateway/adam-integrations/issues",
+  "type": "module",
+  "exports": {
+    "./server": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run test",
+    "test:real": "node test/real.ts",
+    "build": "vite build",
+    "prepack": "vite build"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "adam-integrations",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=26.13.0"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "pnpm -r typecheck && tsc -p tools",
+    "test": "pnpm -r test && node --test tools/*.test.ts",
+    "test:real": "pnpm -r --workspace-concurrency=1 test:real",
+    "build": "pnpm -r build",
+    "check:npm": "node tools/npm-package-check.ts",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm check:npm"
+  },
+  "devDependencies": {
+    "@eslint/js": "catalog:",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "globals": "catalog:",
+    "typescript": "catalog:",
+    "typescript-eslint": "catalog:",
+    "vitest": "catalog:"
+  }
+}

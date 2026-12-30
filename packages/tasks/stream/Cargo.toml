@@ -1,0 +1,23 @@
+# The signed compact stream, as the shared Rust codec writes it, for the package @adam-gateway/tasks.
+# After a change: ./build.sh, and commit ../src/stream.wasm with it.
+[package]
+name = "tasks-stream"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+adam-cose-stream = { version = "3.0.0", git = "https://github.com/adam-gateway/adam-stream", rev = "2968d1b719abdcb1cb13eab09cb298908564626a", default-features = false, features = ["sha2"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[workspace]

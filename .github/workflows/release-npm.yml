@@ -1,0 +1,47 @@
+name: Release to npm
+
+# Tests a package as npm would hand it out, then stages that version on npm. A staged version is not public: a maintainer approves
+# it on npmjs.com with their second factor (docs/releases.md).
+#
+# There is no token. npm trusts this workflow by the repository and the file name, so do not rename it (docs/releases.md).
+
+on:
+  push:
+    tags: ["opencode-v*", "pi-v*", "kilo-v*", "setup-v*", "tasks-v*"]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write # npm's trusted publishing and provenance
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/toolchain
+      - name: The tag names the version of the package
+        run: |
+          node tools/check-release-version.ts "$GITHUB_REF_NAME"
+          echo "PACKAGE=${GITHUB_REF_NAME%-v*}" >> "$GITHUB_ENV"
+      - run: pnpm --filter "./packages/$PACKAGE" typecheck
+      - run: pnpm --filter "./packages/$PACKAGE" test
+      - name: The packed package in the real tool
+        run: pnpm --filter "./packages/$PACKAGE" test:real
+      - name: The compiled part of tasks is its source's
+        if: startsWith(github.ref_name, 'tasks-v')
+        run: packages/tasks/stream/build.sh --check
+      - run: pnpm --filter "./packages/$PACKAGE" pack --pack-destination "$RUNNER_TEMP/npm"
+      - name: It holds only its own files
+        run: node tools/npm-package-check.ts "$PACKAGE" "$RUNNER_TEMP"/npm/*.tgz
+      - name: Stage it on npm
+        # With --provenance it fails, rather than go on without, where npm cannot prove the source.
+        run: npx --yes npm@12.2.3 stage publish "$RUNNER_TEMP"/npm/*.tgz --access public --provenance
