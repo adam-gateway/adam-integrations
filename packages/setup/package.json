@@ -1,6 +1,6 @@
 {
   "name": "@adam-gateway/setup",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "One command that sets up Claude Code, Codex, OpenCode and Zed on Another's models: sign in with your browser, keep your own settings, and undo it when you want.",
   "keywords": [
     "claude-code",

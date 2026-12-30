@@ -2,6 +2,13 @@
 
 Up to 0.4.0, this package was `@vymalo/setup-another` on npm.
 
+## [0.5.1](https://github.com/adam-gateway/adam-integrations/compare/setup-v0.5.0...setup-v0.5.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **setup:** replace the old OpenCode plugin, and leave the person's own ([#2](https://github.com/adam-gateway/adam-integrations/issues/2)) ([a395dc8](https://github.com/adam-gateway/adam-integrations/commit/a395dc8e54b77832571e8f7ca8f9bdc15ea3130e))
+
 ## [0.5.0](https://github.com/adam-gateway/adam-integrations/compare/setup-v0.4.0...setup-v0.5.0) (2026-12-30)
 
 
