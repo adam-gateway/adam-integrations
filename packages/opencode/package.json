@@ -1,6 +1,6 @@
 {
   "name": "@adam-gateway/opencode",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Another's models in OpenCode: sign in with an API key, and the plugin fetches the model list and calls the Responses API.",
   "keywords": [
     "opencode",

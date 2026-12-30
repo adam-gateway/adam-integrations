@@ -2,6 +2,13 @@
 
 Up to 0.5.1, this package was `@vymalo/opencode-another` on npm.
 
+## [0.6.0](https://github.com/adam-gateway/adam-integrations/compare/opencode-v0.5.1...opencode-v0.6.0) (2026-12-30)
+
+
+### Features
+
+* publish the packages as @adam-gateway/*, for any Adam gateway ([230cb67](https://github.com/adam-gateway/adam-integrations/commit/230cb673b41b3ac943ce1e98f8c34fd0ed41d146))
+
 ## 0.5.1 (2026-12-29)
 
 
