@@ -33,6 +33,7 @@ pnpm --filter @adam-gateway/setup test:real   # the packed command, then the rea
 - **The script gets jq from its project when the computer has none.** The version and its sha256 are in `setup.sh`; change them together.
 
 - **OpenCode needs `--standalone`** for a sign-in: its background server does not know a plugin that came after it started. `opencode reload` tells it.
+- **`opencode plugin list` is empty with `--standalone`**, because it answers before the plugins are loaded. So we read `opencode debug config --standalone`, which prints the settings files (OpenCode 2.7.0, tried 2026-12-31).
 - **OpenCode signs in on its own**, because the server takes each refresh token once.
 - **Zed's OpenCode comes from Zed's registry**, and reads the same settings and sign-in as any other. Without OpenCode on the computer, the command runs it from npm to set it up.
 

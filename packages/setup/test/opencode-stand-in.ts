@@ -14,8 +14,10 @@ const add = (one: Credential) => state.credentials.push({ integrationID: 'anothe
 
 if (group === '--version') console.log(`opencode v${process.env.OPENCODE_IS ?? '2.7.0'}`);
 else if (group === 'reload') console.log('Configuration reloaded');
-else if (group === 'plugin' && action === 'list') console.log(state.plugins.length ? `ID  VERSION  SOURCE\nanother  0.5.1  ${state.plugins.join('\n')}` : 'No plugins found');
-else if (group === 'plugin' && action === 'add') state.plugins.push(name);
+// The real one answers before its plugins are loaded, so its list is always empty here. Its settings name them.
+else if (group === 'plugin' && action === 'list') console.log('No plugins found');
+else if (group === 'debug' && action === 'config') console.log(JSON.stringify([{ type: 'document', path: 'opencode.json', info: { plugins: state.plugins } }], null, 2));
+else if (group === 'plugin' && action === 'add') state.plugins = [...new Set([...state.plugins, name])];
 else if (group === 'plugin' && action === 'remove') state.plugins = state.plugins.filter((one) => one !== name);
 else if (group === 'auth' && action === 'export') console.log(JSON.stringify(state.credentials));
 else if (group === 'auth' && action === 'import') {
