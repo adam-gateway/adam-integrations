@@ -441,6 +441,9 @@ has_opencode() {
   [ "${version:-0}" -ge 2 ]
 }
 
+# What the settings files say, plugins included. `plugin list` answers before the plugins are loaded, so it names none.
+opencode_settings() { opencode_do debug config --standalone; }
+
 opencode_credentials() {
   opencode_do auth export --standalone
   REPLY=$("$JQ" -r '.[] | select(.integrationID == "another") | .id' <<<"$REPLY")
@@ -455,24 +458,23 @@ keep_opencode() { "$JQ" -nc --argjson plugin "$1" --arg id "$2" '{plugin: $plugi
 
 # OpenCode keeps a sign-in of its own, because the token that renews a sign-in works only once.
 set_up_opencode() {
-  local plugin=false id='' before
+  local plugin=false id='' before there
   say "Setting up OpenCode ..."
   if [ -f "$OPENCODE_STATE" ]; then
     plugin=$("$JQ" -r '.plugin' "$OPENCODE_STATE")
     id=$("$JQ" -r '.credential // empty' "$OPENCODE_STATE")
   fi
-  opencode_do plugin list --standalone
-  case $REPLY in
-    *"$PLUGIN"*) ;;
-    # An old one goes if it is ours; one that the person added stays, and does the same.
-    *"$OLD_PLUGIN"*)
-      if [ "$plugin" = true ]; then
-        opencode_do plugin remove "$OLD_PLUGIN"
-        opencode_do plugin add "$PLUGIN"
-      fi
-      ;;
-    *) opencode_do plugin add "$PLUGIN"; plugin=true; keep_opencode "$plugin" "$id" ;;
-  esac
+  opencode_settings
+  there=$REPLY
+  # An old one goes if it is ours; one that the person added stays, and does the same.
+  if [[ $there != *"$OLD_PLUGIN"* ]] || [ "$plugin" = true ]; then
+    if [[ $there == *"$OLD_PLUGIN"* ]]; then opencode_do plugin remove "$OLD_PLUGIN"; fi
+    if [[ $there != *"$PLUGIN"* ]]; then
+      opencode_do plugin add "$PLUGIN"
+      plugin=true
+      keep_opencode "$plugin" "$id"
+    fi
+  fi
   if [ -n "$KEY" ] && [ -n "$id" ]; then opencode_sign_out "$id"; fi
   opencode_credentials
   before=$REPLY
@@ -498,7 +500,7 @@ set_up_opencode() {
 }
 
 undo_opencode() {
-  local id
+  local id plugin there
   [ -f "$OPENCODE_STATE" ] || return 0
   if ! has_opencode; then
     say "OpenCode is not on this computer any more, so its settings stay as they are."
@@ -509,12 +511,11 @@ undo_opencode() {
   # Sign out first: without the plugin, OpenCode no longer knows whose sign-in it is.
   if [ -n "$id" ]; then opencode_sign_out "$id"; fi
   if [ "$("$JQ" -r '.plugin' "$OPENCODE_STATE")" = true ]; then
-    opencode_do plugin list --standalone
-    case $REPLY in
-      *"$PLUGIN"*) opencode_do plugin remove "$PLUGIN" ;;
-      *"$OLD_PLUGIN"*) opencode_do plugin remove "$OLD_PLUGIN" ;;
-      *) opencode_do plugin remove "$PLUGIN" ;;
-    esac
+    opencode_settings
+    there=$REPLY
+    for plugin in "$PLUGIN" "$OLD_PLUGIN"; do
+      if [[ $there == *"$plugin"* ]]; then opencode_do plugin remove "$plugin"; fi
+    done
   fi
   opencode_run reload >/dev/null 2>&1 </dev/null || true
   rm -f "$OPENCODE_STATE"

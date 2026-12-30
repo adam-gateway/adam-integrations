@@ -33,22 +33,24 @@ export class OpenCode {
 
   /** Adds the plugin. True if it was not there. An old one goes if it is `ours`; one that the person added stays, and does the same. */
   async addPlugin(ours: boolean): Promise<boolean> {
-    const there = await this.plugins();
-    if (there.includes(OLD_PLUGIN) && !there.includes(PLUGIN)) {
+    const there = await this.settings();
+    if (there.includes(OLD_PLUGIN)) {
       if (!ours) return false;
       await this.run(['plugin', 'remove', OLD_PLUGIN]);
-    } else if (there.includes(PLUGIN)) return false;
+    }
+    if (there.includes(PLUGIN)) return false;
     await this.run(['plugin', 'add', PLUGIN]);
     return true;
   }
 
   async removePlugin(): Promise<void> {
-    const there = await this.plugins();
-    await this.run(['plugin', 'remove', there.includes(OLD_PLUGIN) && !there.includes(PLUGIN) ? OLD_PLUGIN : PLUGIN]);
+    const there = await this.settings();
+    for (const plugin of [PLUGIN, OLD_PLUGIN]) if (there.includes(plugin)) await this.run(['plugin', 'remove', plugin]);
   }
 
-  private plugins(): Promise<string> {
-    return this.run(['plugin', 'list', ALONE]);
+  /** What the settings files say, plugins included. `plugin list` answers before the plugins are loaded, so it names none. */
+  private settings(): Promise<string> {
+    return this.run(['debug', 'config', ALONE]);
   }
 
   async credentials(): Promise<string[]> {

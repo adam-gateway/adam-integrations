@@ -89,6 +89,16 @@ describe.each(['npx', 'bash'] as const)('OpenCode with %s', (way) => {
       expect(await state()).toMatchObject({ plugins: [], credentials: [] });
     });
 
+    it('removes the old one that 0.5.0 left beside the new one', async () => {
+      await ours();
+      await before({ plugins: [OLD_PLUGIN, PLUGIN] });
+      expect(await withKey(way, 'opencode')).toMatchObject({ code: 0, err: '' });
+      expect((await state()).plugins).toEqual([PLUGIN]);
+      await before({ plugins: [OLD_PLUGIN, PLUGIN] });
+      expect(await run(way, ['undo'])).toMatchObject({ code: 0, err: '' });
+      expect((await state()).plugins).toEqual([]);
+    });
+
     it('removes the old one on undo', async () => {
       await ours();
       expect(await run(way, ['undo'])).toMatchObject({ code: 0, err: '' });
