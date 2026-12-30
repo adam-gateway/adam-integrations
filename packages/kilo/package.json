@@ -1,6 +1,6 @@
 {
   "name": "@adam-gateway/kilo",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Another's models in Kilo Code: sign in with your browser or an API key, and the plugin fetches the model list and calls the Responses API.",
   "keywords": [
     "kilo",

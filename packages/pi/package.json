@@ -1,6 +1,6 @@
 {
   "name": "@adam-gateway/pi",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Another's models in Pi: sign in with your browser or an API key, and the extension fetches the model list and calls the Responses API.",
   "keywords": [
     "pi-package",
